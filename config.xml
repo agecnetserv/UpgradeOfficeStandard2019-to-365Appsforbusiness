@@ -1,0 +1,23 @@
+<Configuration>
+  <!-- MigrateArch="TRUE" bypasses the 32/64-bit architecture block silently -->
+  <Add OfficeClientEdition="64" Channel="Current" MigrateArch="TRUE">
+    <Product ID="O365BusinessRetail">
+      <Language ID="en-US" />
+    </Product>
+  </Add>
+
+  <!-- All="TRUE" removes every existing Click-to-Run product, so any
+       2019 SKU (Standard, Access, Visio, Project) is cleared out.
+       Removals run before the install. -->
+  <Remove All="TRUE" />
+
+  <!-- Handles legacy MSI-based Office 2016 and earlier -->
+  <RemoveMSI />
+
+  <!-- FORCEAPPSHUTDOWN belongs here, not as an <Add> attribute -->
+  <Property Name="FORCEAPPSHUTDOWN" Value="TRUE" />
+
+  <Display Level="None" AcceptEULA="TRUE" />
+
+  <Logging Level="Standard" Path="%temp%" />
+</Configuration>
